@@ -52,54 +52,59 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* ==========================================
-       CARROSSEL 3D DA EQUIPA
-    ========================================== */
+/* ==========================================
+   BE SMART — CARROSSEL 3D DA EQUIPA
+   Transição refinada
+========================================== */
 
-    const teamStage = document.getElementById("teamStage");
+const teamStage = document.getElementById("teamStage");
 
-    if (teamStage) {
+if (teamStage) {
 
-        const cards = Array.from(
-            teamStage.querySelectorAll(".team-card")
-        );
+    const cards = Array.from(
+        teamStage.querySelectorAll(".team-card")
+    );
 
-        if (cards.length === 4) {
+    if (cards.length === 4) {
 
-            let currentIndex = 0;
+        let currentIndex = 0;
 
-            function updatePositions() {
+        function updatePositions() {
 
-                cards.forEach((card, index) => {
+            cards.forEach((card, index) => {
 
-                    const position =
-                        (index - currentIndex + cards.length) % cards.length;
+                const position =
+                    (index - currentIndex + cards.length) % cards.length;
 
-                    card.classList.remove(
-                        "position-1",
-                        "position-2",
-                        "position-3",
-                        "position-4"
-                    );
+                card.classList.remove(
+                    "position-1",
+                    "position-2",
+                    "position-3",
+                    "position-4"
+                );
 
-                    card.classList.add(`position-${position + 1}`);
+                card.classList.add(`position-${position + 1}`);
 
-                });
-
-            }
-
-            updatePositions();
-
-            setInterval(function () {
-
-                currentIndex = (currentIndex + 1) % cards.length;
-                updatePositions();
-
-            }, 3200);
+            });
 
         }
 
+        // Posicionamento inicial
+        updatePositions();
+
+        // Rotação automática
+        setInterval(() => {
+
+            currentIndex = (currentIndex + 1) % cards.length;
+
+            updatePositions();
+
+        }, 3200);
+
     }
+
+}
+
 
 
     /* ==========================================
@@ -1272,6 +1277,69 @@ document.addEventListener("DOMContentLoaded", () => {
 
         section.prepend(layer);
 
+    });
+
+});
+
+/* ==========================================
+   BE SMART — NAVEGAÇÃO DA EQUIPA
+========================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const slides = document.querySelectorAll(".team-slide");
+    const members = document.querySelectorAll(".team-member");
+
+    const currentNumber = document.getElementById("teamCurrent");
+    const previousButton = document.getElementById("teamPrev");
+    const nextButton = document.getElementById("teamNext");
+
+    if (!slides.length || !members.length ||
+        !currentNumber || !previousButton || !nextButton) {
+        return;
+    }
+
+    let currentIndex = 0;
+    let isAnimating = false;
+
+    function showMember(index) {
+
+        if (isAnimating || index === currentIndex) return;
+
+        isAnimating = true;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === index);
+            slide.setAttribute("aria-hidden", i !== index);
+        });
+
+        members.forEach((member, i) => {
+            member.classList.toggle("active", i === index);
+            member.setAttribute("aria-hidden", i !== index);
+        });
+
+        currentIndex = index;
+
+        currentNumber.textContent =
+            String(currentIndex + 1).padStart(2, "0");
+
+        setTimeout(() => {
+            isAnimating = false;
+        }, 650);
+    }
+
+    previousButton.addEventListener("click", function () {
+        const nextIndex =
+            (currentIndex - 1 + slides.length) % slides.length;
+
+        showMember(nextIndex);
+    });
+
+    nextButton.addEventListener("click", function () {
+        const nextIndex =
+            (currentIndex + 1) % slides.length;
+
+        showMember(nextIndex);
     });
 
 });

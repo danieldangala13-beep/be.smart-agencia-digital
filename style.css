@@ -3527,3 +3527,45 @@ html {
     }
 }
 
+/* ==========================================
+   BE SMART — TRANSIÇÃO REFINADA DO CARROSSEL
+========================================== */
+
+/* Movimento principal dos cartões */
+.team-card {
+    transition:
+        transform 1.45s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 1.25s ease,
+        box-shadow 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+
+    will-change: transform, opacity;
+}
+
+/* Transição suave das fotografias */
+.team-image img {
+    transition:
+        transform 1.45s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 1.2s ease;
+
+    will-change: transform;
+}
+
+/* Transição das informações */
+.team-info {
+    transition:
+        background-color 1.2s ease,
+        opacity 1.2s ease;
+}
+
+/* Movimento reduzido para acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+
+    .team-card,
+    .team-image img,
+    .team-info {
+        transition: none !important;
+        will-change: auto;
+    }
+
+}
+
