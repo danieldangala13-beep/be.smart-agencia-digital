@@ -1,16 +1,67 @@
 
+
 <!DOCTYPE html>
 <html lang="pt">
 
 <head>
+    <!-- VERIFICAÇÃO GOOGLE SEARCH CONSOLE -->
     <meta name="google-site-verification" content="T_7KotLPH0zDdlXDr17zwv81cMBTl2D0ER2VTr2ncfQ" />
+
+    <!-- CONFIGURAÇÕES GERAIS -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="A BE SMART é uma agência digital em Angola especializada em desenvolvimento web, branding, marketing digital, design gráfico e soluções digitais para empresas, colégios e clínicas.">
     <meta name="theme-color" content="#0B0B0B">
 
+    <!-- SEO PRINCIPAL -->
     <title>BE SMART | Agência Digital em Angola</title>
+
+    <meta name="description" content="A BE SMART é uma agência digital em Angola especializada em desenvolvimento web, branding, marketing digital, design gráfico, tráfego pago e soluções digitais para empresas, colégios e clínicas.">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://besmart-agencia-digital.vercel.app/">
+
+    <!-- OPEN GRAPH: PARTILHA NAS REDES SOCIAIS -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_AO">
+    <meta property="og:site_name" content="BE SMART">
+    <meta property="og:title" content="BE SMART | Agência Digital em Angola">
+    <meta property="og:description" content="Desenvolvimento web, branding, marketing digital, design gráfico e soluções digitais para empresas angolanas.">
+    <meta property="og:url" content="https://besmart-agencia-digital.vercel.app/">
+    <meta property="og:image" content="https://besmart-agencia-digital.vercel.app/Imagens/be_smart_logo_transparent.png">
+
+    <!-- TWITTER / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BE SMART | Agência Digital em Angola">
+    <meta name="twitter:description" content="Soluções digitais, desenvolvimento web e marketing digital em Angola.">
+    <meta name="twitter:image" content="https://besmart-agencia-digital.vercel.app/Imagens/be_smart_logo_transparent.png">
+
+    <!-- DADOS ESTRUTURADOS: ORGANIZAÇÃO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "BE SMART",
+        "alternateName": "BE SMART Agência Digital",
+        "url": "https://besmart-agencia-digital.vercel.app/",
+        "logo": "https://besmart-agencia-digital.vercel.app/Imagens/be_smart_logo_transparent.png",
+        "description": "Agência digital em Angola especializada em desenvolvimento web, branding, marketing digital, design gráfico, tráfego pago e soluções digitais.",
+        "email": "besmartservices19@gmail.com",
+        "telephone": "+244958057984",
+        "areaServed": {
+            "@type": "Country",
+            "name": "Angola"
+        },
+        "knowsAbout": [
+            "Desenvolvimento Web",
+            "Branding e Identidade Visual",
+            "Marketing Digital",
+            "Design Gráfico",
+            "Tráfego Pago",
+            "Soluções Digitais"
+        ]
+    }
+    </script>
 
     <!-- GOOGLE ANALYTICS 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-2CJSYX78E9"></script>
@@ -25,64 +76,68 @@
     <!-- TIPOGRAFIA SORA -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- CSS PRINCIPAL -->
     <link rel="stylesheet" href="style.css">
+
 </head>
+
 
 <body>
 
-    <!-- ==========================================
-         NAVBAR
-    =========================================== -->
+<!-- ==========================================
+     NAVBAR
+=========================================== -->
 
-    <header class="navbar">
+<header class="navbar">
 
-        <a href="#inicio" class="logo" aria-label="BE SMART - Início">
+    <a href="#inicio" class="logo" aria-label="BE SMART - Início">
 
-            <img
-                src="./Imagens/be_smart_logo_transparent.png"
-                alt="Logótipo BE SMART"
-            >
-
-            <span class="logo-text">
-                BE<span>SMART</span>
-            </span>
-
-        </a>
-
-        <nav class="nav-menu" id="navMenu">
-
-            <a href="#quem-somos">Quem Somos?</a>
-            <a href="#servicos">Serviços</a>
-            <a href="#equipa">Equipa</a>
-            <a href="#contactos">Contactos</a>
-
-        </nav>
-
-        <a
-            href="https://api.whatsapp.com/send/?phone=244958057984&text&type=phone_number&app_absent=0"
-            class="nav-contact"
-            target="_blank"
-            rel="noopener noreferrer"
+        <img
+            src="./Imagens/be_smart_logo_transparent.png"
+            alt="Logótipo BE SMART"
         >
-            VAMOS FALAR DE NEGÓCIOS
-        </a>
 
-        <button
-            class="menu-toggle"
-            id="menuToggle"
-            type="button"
-            aria-label="Abrir menu"
-            aria-expanded="false"
-            aria-controls="navMenu"
-        >
-            <span></span>
-            <span></span>
-        </button>
+        <span class="logo-text">
+            BE<span>SMART</span>
+        </span>
 
-    </header>
+    </a>
+
+    <nav class="nav-menu" id="navMenu">
+
+        <a href="#quem-somos">Quem Somos?</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#equipa">Equipa</a>
+        <a href="#contactos">Contactos</a>
+
+    </nav>
+
+    <a
+        href="https://api.whatsapp.com/send/?phone=244958057984&text&type=phone_number&app_absent=0"
+        class="nav-contact"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        VAMOS FALAR DE NEGÓCIOS
+    </a>
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="navMenu"
+    >
+        <span></span>
+        <span></span>
+    </button>
+
+</header>
+
 
 
     <!-- ==========================================
